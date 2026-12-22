@@ -22,6 +22,8 @@ protected:
     static std::vector<const PhongHoc*> phongUngVien(const LopHocPhan& lop,
                                                      const QuanLyLich& ql);
     static std::vector<TietHoc> moiTiet();
+    // true neu CA buoi hoc (tiet dau den tiet cuoi) nam trong buoi sang.
+    static bool tronBuoiSang(const TietHoc& t, const LopHocPhan& lop);
 };
 
 class UuTienPhongPhuHop : public XepLich {

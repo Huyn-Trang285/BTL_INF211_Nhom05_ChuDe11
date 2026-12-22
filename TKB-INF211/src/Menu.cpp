@@ -2,11 +2,9 @@
 #include <iostream>
 #include "Factory.h"
 #include "Nhap.h"
-
 using std::cout;
 using std::string;
 using std::to_string;
-
 void Menu::hienThi() const {
     cout << "\n===== QUAN LY THOI KHOA BIEU =====\n"
          << "Chien luoc: " << ql_.tenChienLuoc() << "\n"
@@ -266,7 +264,4 @@ void Menu::luuDuLieu() {
 void Menu::napDuLieu() {
     ql_.nap(tep_);
     cout << "Da nap du lieu tu " << tep_ << "\n";
-}
-
-
 
