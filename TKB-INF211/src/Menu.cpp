@@ -58,7 +58,7 @@ static const T* chonTu(const std::vector<std::unique_ptr<T>>& ds,
 
 static string moTaPhong(const PhongHoc& p) {
     return p.ma() + " | " + p.loai() + " | suc chua "
-         + to_string(p.sucChua());
+         + to_string(p.sucChua()) + p.moTaThietBi();
 }
 static string moTaLop(const LopHocPhan& l) {
     return l.ma() + " | " + l.tenMon() + " | " + l.loai() + " | "
@@ -247,7 +247,8 @@ void Menu::tkbTheoGiangVien() {
 }
 
 void Menu::doiChienLuoc() {
-    cout << " 1. Uu tien phong phu hop nhat\n 2. Uu tien lich giang vien\n"
+    cout << " 1. Uu tien phong phu hop nhat (buoi sang truoc)\n"
+         << " 2. Uu tien lich giang vien (roi den buoi sang)\n"
          << " 0. Quay lai\n";
     int k = Nhap::soNguyen("Chon chien luoc: ", 0, 2);
     if (k == 1)
@@ -266,3 +267,6 @@ void Menu::napDuLieu() {
     ql_.nap(tep_);
     cout << "Da nap du lieu tu " << tep_ << "\n";
 }
+
+
+
