@@ -26,22 +26,32 @@ std::vector<TietHoc> XepLich::moiTiet() {
     return ds;
 }
 
-// Vong ngoai la PHONG: giu phong vua nhat, chap nhan doi tiet.
+bool XepLich::tronBuoiSang(const TietHoc& t, const LopHocPhan& lop) {
+    int cuoi = t.tiet() + lop.soTiet() - 1;
+    return cuoi <= TietHoc::TIET_MAX && TietHoc(t.thu(), cuoi).buoiSang();
+}
+
+// Xet het cho buoi sang truoc, het moi sang cac tiet con lai.
+// Trong moi luot: giu phong vua nhat, chap nhan doi tiet.
 bool UuTienPhongPhuHop::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
                                const PhongHoc*& phong,
                                TietHoc& batDau) const {
-    for (const PhongHoc* p : phongUngVien(lop, ql))
-        for (const TietHoc& t : moiTiet())
-            if (lop.kiemTraXep(*p, t, ql).empty()) {
-                phong = p;
-                batDau = t;
-                return true;
-            }
+    const std::vector<const PhongHoc*> phongs = phongUngVien(lop, ql);
+    const std::vector<TietHoc> ds = moiTiet();
+    for (bool sang : {true, false})
+        for (const PhongHoc* p : phongs)
+            for (const TietHoc& t : ds)
+                if (tronBuoiSang(t, lop) == sang
+                    && lop.kiemTraXep(*p, t, ql).empty()) {
+                    phong = p;
+                    batDau = t;
+                    return true;
+                }
     return false;
 }
 
-// Vong ngoai la TIET: dung buoi GV thich, don vao ngay GV da day.
-bool UuTienLichGiangVien::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
+// Vong ngoai la TIET: dung buoi GV thich, roi buoi sang, roi ngay GV da day.
+bool UuTienGiangVien::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
                              const PhongHoc*& phong, TietHoc& batDau) const {
     const GiangVien& gv = lop.giangVien();
     auto diem = [&](const TietHoc& t) {
@@ -49,7 +59,8 @@ bool UuTienLichGiangVien::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
         bool traiBuoi = gv.buoiUuTien() != Buoi::KhongYeuCau
                         && gv.buoiUuTien() != b;
         bool ngayMoi = !ql.giangVienCoLich(gv, t.thu());
-        return std::make_tuple(traiBuoi, ngayMoi);
+        bool khongSang = !tronBuoiSang(t, lop);
+        return std::make_tuple(traiBuoi, khongSang, ngayMoi);
     };
     std::vector<TietHoc> ds = moiTiet();
     std::stable_sort(ds.begin(), ds.end(),
