@@ -13,6 +13,8 @@ enum class ThietBi { Khong = 0, MayTinh = 1, MayChuyenDung = 2, ThiNghiem = 3 };
 
 class LopHocPhan {
 public:
+    static const int SI_SO_TOI_DA = 44;   // quy dinh: duoi 45 SV
+
     LopHocPhan(const std::string& ma, const std::string& tenMon, int siSo,
                int soTiet, const GiangVien& gv);
     virtual ~LopHocPhan() = default;
@@ -41,6 +43,7 @@ protected:
     virtual void kiemTraRieng(std::vector<std::string>& loi) const = 0;
 
 private:
+    void kiemTraSiSo(std::vector<std::string>& loi) const;
     bool kiemTraKhungGio(const TietHoc& batDau,
                          std::vector<std::string>& loi) const;
     void kiemTraPhong(const PhongHoc& phong,
