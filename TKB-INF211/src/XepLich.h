@@ -22,6 +22,8 @@ protected:
     static std::vector<const PhongHoc*> phongUngVien(const LopHocPhan& lop,
                                                      const QuanLyLich& ql);
     static std::vector<TietHoc> moiTiet();
+    // true neu CA buoi hoc (tiet dau den tiet cuoi) nam trong buoi sang.
+    static bool tronBuoiSang(const TietHoc& t, const LopHocPhan& lop);
 };
 
 class UuTienPhongPhuHop : public XepLich {
@@ -31,7 +33,7 @@ public:
                 const PhongHoc*& phong, TietHoc& batDau) const override;
 };
 
-class UuTienLichGiangVien : public XepLich {
+class UuTienGiangVien : public XepLich {
 public:
     std::string ten() const override { return "Uu tien lich giang vien"; }
     bool timCho(const LopHocPhan& lop, const QuanLyLich& ql,
