@@ -275,4 +275,4 @@ void Menu::luuDuLieu() {
 void Menu::napDuLieu() {
     ql_.nap(tep_);
     cout << "Da nap du lieu tu " << tep_ << "\n";
-
+}
