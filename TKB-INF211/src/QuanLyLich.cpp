@@ -95,15 +95,6 @@ bool QuanLyLich::huyXep(const LopHocPhan& lop) {
     return false;
 }
 
-bool QuanLyLich::xoaLop(const LopHocPhan& lop) {
-    auto it = std::find_if(lop_.begin(), lop_.end(),
-        [&](const std::unique_ptr<LopHocPhan>& x) { return x.get() == &lop; });
-    if (it == lop_.end()) return false;
-    huyXep(lop);      // go lich truoc, vi PhanCong dang giu con tro toi lop
-    lop_.erase(it);   // unique_ptr tu giai phong doi tuong lop
-    return true;
-}
-
 std::vector<std::string> QuanLyLich::kiemTraXungDot() const {
     std::set<std::string> tatCa;          // set: bo thong bao trung nhau
     for (const PhanCong& pc : lich_)
