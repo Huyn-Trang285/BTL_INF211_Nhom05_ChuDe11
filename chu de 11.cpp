@@ -1,49 +1,61 @@
-// File: include/QuanLyLich.h
-#ifndef QUANLYLICH_H
-#define QUANLYLICH_H
-#include <vector>
-#include <memory>
-#include <limits>
+// File: include/PhongHocSubclasses.h
+#ifndef PHONGHOC_SUBCLASSES_H
+#define PHONGHOC_SUBCLASSES_H
 #include "PhongHoc.h"
-#include "LopHocPhan.h"
-#include "XepLich.h"
+#include <algorithm>
 
-class QuanLyLich {
-private:
-    std::vector<std::unique_ptr<PhongHoc>> dsPhong;
-    std::vector<std::unique_ptr<LopHocPhan>> dsLop;
-    std::unique_ptr<XepLichStrategy> chienLuocXep;
-
+// Mức 2: PhongLyThuyet
+class PhongLyThuyet : public PhongHoc {
+protected:
+    bool coMayChieu;
 public:
-    QuanLyLich() {
-        chienLuocXep = std::make_unique<UuTienPhongPhuHop>();
-    }
-
-    void setChienLuoc(std::unique_ptr<XepLichStrategy> st) {
-        chienLuocXep = std::move(st);
-    }
-
-    void themPhong(std::unique_ptr<PhongHoc> p) { dsPhong.push_back(std::move(p)); }
-    void themLop(std::unique_ptr<LopHocPhan> l) { dsLop.push_back(std::move(l)); }
-
-    void thucHienXepLich() {
-        std::cout << "\n=== TIEN HANH XEP LICH (Strategy: " 
-                  << chienLuocXep->getTenChienLuoc() << ") ===\n";
-        for (auto& lop : dsLop) {
-            chienLuocXep->sapXep(dsPhong, *lop);
-        }
-    }
+    PhongLyThuyet(std::string ma, std::string ten, int sc, bool mc = true)
+        : PhongHoc(ma, ten, sc), coMayChieu(mc) {}
+    int sucChua() const override { return sucChuaGoc; }
+    bool phuHopVoi(const LopHocPhan& lhp) const override;
 };
 
-// H�m nh?p s? nguy�n an to�n, ch?ng tr�i/l?p v� h?n
-inline int nhapSoNguyenAnToan(const std::string& thongBao) {
-    int val;
-    while (true) {
-        std::cout << thongBao;
-        if (std::cin >> val) return val;
-        std::cout << "[Loi] Vui long nhap mot so nguyen hop le!\n";
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    }
-}
+// Mức 3: PhongMay (Kế thừa PhongLyThuyet)
+class PhongMay : public PhongLyThuyet {
+protected:
+    int soMayTinh;
+public:
+    PhongMay(std::string ma, std::string ten, int sc, int smt)
+        : PhongLyThuyet(ma, ten, sc, true), soMayTinh(smt) {}
+    int sucChua() const override { return std::min(sucChuaGoc, soMayTinh); }
+    bool phuHopVoi(const LopHocPhan& lhp) const override;
+};
+
+// Mức 4: PhongMayChuyenDung (Kế thừa PhongMay)
+class PhongMayChuyenDung : public PhongMay {
+private:
+    std::string loaiGPU;
+public:
+    PhongMayChuyenDung(std::string ma, std::string ten, int sc, int smt, std::string gpu)
+        : PhongMay(ma, ten, sc, smt), loaiGPU(gpu) {}
+    int sucChua() const override { return std::min(sucChuaGoc, soMayTinh); }
+    bool phuHopVoi(const LopHocPhan& lhp) const override;
+};
+
+// Mức 2 (Nhánh 2): PhongThiNghiem
+class PhongThiNghiem : public PhongHoc {
+private:
+    std::string chuyenNganh;
+public:
+    PhongThiNghiem(std::string ma, std::string ten, int sc, std::string cn)
+        : PhongHoc(ma, ten, sc), chuyenNganh(cn) {}
+    int sucChua() const override { return (int)(sucChuaGoc * 0.8); } // Quy tắc giới hạn an toàn
+    bool phuHopVoi(const LopHocPhan& lhp) const override;
+};
+
+// Lớp GiangVien
+class GiangVien {
+private:
+    std::string maGV;
+    std::string hoTen;
+public:
+    GiangVien(std::string ma = "", std::string ten = "") : maGV(ma), hoTen(ten) {}
+    std::string getMaGV() const { return maGV; }
+    std::string getHoTen() const { return hoTen; }
+};
 #endif
