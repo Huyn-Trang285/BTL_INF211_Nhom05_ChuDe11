@@ -17,6 +17,8 @@ public:
     virtual std::string loai() const = 0;
     virtual std::string maLoai() const = 0;
     virtual std::string dongDuLieu() const;
+    // Thong tin thiet bi (so may, ban quyen, so ban); mac dinh khong co.
+    virtual std::string moTaThietBi() const { return ""; }
 
 protected:
     int soCho_;
@@ -42,6 +44,7 @@ public:
     int mucChuyenBiet() const override { return 1; }
     std::string loai() const override { return "Phong may"; }
     std::string maLoai() const override { return "PM"; }
+    std::string moTaThietBi() const override;
     std::string dongDuLieu() const override;
 
 private:
@@ -57,6 +60,7 @@ public:
     int mucChuyenBiet() const override { return 2; }
     std::string loai() const override;
     std::string maLoai() const override { return "CD"; }
+    std::string moTaThietBi() const override;
     std::string dongDuLieu() const override;
 
 private:
@@ -73,6 +77,7 @@ public:
     int mucChuyenBiet() const override { return 1; }
     std::string loai() const override { return "Phong thi nghiem"; }
     std::string maLoai() const override { return "TN"; }
+    std::string moTaThietBi() const override;
     std::string dongDuLieu() const override;
 
 private:
@@ -81,3 +86,6 @@ private:
 };
 
 #endif
+
+
+
