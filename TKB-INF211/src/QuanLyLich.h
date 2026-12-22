@@ -44,7 +44,6 @@ public:
                                  bool chapNhanLoi = false);
     bool xepTuDong(const LopHocPhan& lop);
     bool huyXep(const LopHocPhan& lop);
-    bool xoaLop(const LopHocPhan& lop);   // go lich roi moi xoa
     std::vector<std::string> kiemTraXungDot() const;
 
     std::vector<PhanCong> lichTheoPhong(const PhongHoc& p) const;

@@ -14,8 +14,7 @@ void Menu::hienThi() const {
          << " 6. Xep lop tu dong\n 7. Huy xep lop\n"
          << " 8. Kiem tra xung dot\n 9. TKB theo phong\n"
          << "10. TKB theo giang vien\n11. Doi chien luoc xep\n"
-         << "12. Luu du lieu\n13. Nap du lieu\n14. Xoa lop hoc phan\n"
-         << " 0. Thoat\n";
+         << "12. Luu du lieu\n13. Nap du lieu\n 0. Thoat\n";
 }
 
 void Menu::chay() {
@@ -25,11 +24,11 @@ void Menu::chay() {
         &Menu::xemDanhSach, &Menu::xepThuCong, &Menu::xepTuDong,
         &Menu::huyXep, &Menu::kiemTraXungDot, &Menu::tkbTheoPhong,
         &Menu::tkbTheoGiangVien, &Menu::doiChienLuoc, &Menu::luuDuLieu,
-        &Menu::napDuLieu, &Menu::xoaLop};
+        &Menu::napDuLieu};
     while (true) {
         hienThi();
         int chon = 0;
-        if (!Nhap::thuSoNguyen("Chon: ", 0, 14, chon)) continue;
+        if (!Nhap::thuSoNguyen("Chon: ", 0, 13, chon)) continue;
         if (chon == 0) break;
         try {
             (this->*bang[chon - 1])();
@@ -209,16 +208,6 @@ void Menu::huyXep() {
     if (!lop) return;
     if (ql_.huyXep(*lop)) cout << "Da huy xep lop " << lop->ma() << ".\n";
     else cout << "Loi: lop " << lop->ma() << " chua duoc xep.\n";
-}
-
-void Menu::xoaLop() {
-    const LopHocPhan* lop = chonLop();
-    if (!lop) return;
-    const std::string ma = lop->ma();   // giu lai ma vi lop sap bi huy
-    if (!Nhap::soNguyen("Xoa lop " + ma + "? (1. Co, 0. Khong): ", 0, 1))
-        return;
-    if (ql_.xoaLop(*lop)) cout << "Da xoa lop " << ma << ".\n";
-    else cout << "Loi: khong tim thay lop " << ma << ".\n";
 }
 
 void Menu::kiemTraXungDot() {

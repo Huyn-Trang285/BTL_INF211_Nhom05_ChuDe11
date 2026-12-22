@@ -24,7 +24,6 @@ private:
     void doiChienLuoc();
     void luuDuLieu();
     void napDuLieu();
-    void xoaLop();
 
     // Hien danh sach danh so; tra nullptr neu chon 0.
     const PhongHoc* chonPhong() const;
