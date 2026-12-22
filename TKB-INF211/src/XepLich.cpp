@@ -41,7 +41,7 @@ bool UuTienPhongPhuHop::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
 }
 
 // Vong ngoai la TIET: dung buoi GV thich, don vao ngay GV da day.
-bool UuTienGiangVien::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
+bool UuTienLichGiangVien::timCho(const LopHocPhan& lop, const QuanLyLich& ql,
                              const PhongHoc*& phong, TietHoc& batDau) const {
     const GiangVien& gv = lop.giangVien();
     auto diem = [&](const TietHoc& t) {
