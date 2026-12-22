@@ -253,7 +253,7 @@ void Menu::doiChienLuoc() {
     if (k == 1)
         ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienPhongPhuHop()));
     else if (k == 2)
-        ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienGiangVien()));
+        ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienLichGiangVien()));
     if (k != 0) cout << "Dang dung: " << ql_.tenChienLuoc() << "\n";
 }
 
