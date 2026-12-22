@@ -31,7 +31,7 @@ public:
                 const PhongHoc*& phong, TietHoc& batDau) const override;
 };
 
-class UuTienGiangVien : public XepLich {
+class UuTienLichGiangVien : public XepLich {
 public:
     std::string ten() const override { return "Uu tien lich giang vien"; }
     bool timCho(const LopHocPhan& lop, const QuanLyLich& ql,
