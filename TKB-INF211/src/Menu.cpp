@@ -2,11 +2,9 @@
 #include <iostream>
 #include "Factory.h"
 #include "Nhap.h"
-
 using std::cout;
 using std::string;
 using std::to_string;
-
 void Menu::hienThi() const {
     cout << "\n===== QUAN LY THOI KHOA BIEU =====\n"
          << "Chien luoc: " << ql_.tenChienLuoc() << "\n"
@@ -247,13 +245,14 @@ void Menu::tkbTheoGiangVien() {
 }
 
 void Menu::doiChienLuoc() {
-    cout << " 1. Uu tien phong phu hop nhat\n 2. Uu tien lich giang vien\n"
+    cout << " 1. Uu tien phong phu hop nhat (buoi sang truoc)\n"
+         << " 2. Uu tien lich giang vien (roi den buoi sang)\n"
          << " 0. Quay lai\n";
     int k = Nhap::soNguyen("Chon chien luoc: ", 0, 2);
     if (k == 1)
         ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienPhongPhuHop()));
     else if (k == 2)
-        ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienLichGiangVien()));
+        ql_.doiChienLuoc(std::unique_ptr<XepLich>(new UuTienGiangVien()));
     if (k != 0) cout << "Dang dung: " << ql_.tenChienLuoc() << "\n";
 }
 
