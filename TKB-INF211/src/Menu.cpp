@@ -56,7 +56,7 @@ static const T* chonTu(const std::vector<std::unique_ptr<T>>& ds,
 
 static string moTaPhong(const PhongHoc& p) {
     return p.ma() + " | " + p.loai() + " | suc chua "
-         + to_string(p.sucChua());
+         + to_string(p.sucChua()) + p.moTaThietBi();
 }
 static string moTaLop(const LopHocPhan& l) {
     return l.ma() + " | " + l.tenMon() + " | " + l.loai() + " | "
@@ -264,4 +264,4 @@ void Menu::luuDuLieu() {
 void Menu::napDuLieu() {
     ql_.nap(tep_);
     cout << "Da nap du lieu tu " << tep_ << "\n";
-}
+

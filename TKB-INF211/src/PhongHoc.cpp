@@ -27,6 +27,10 @@ int PhongMay::sucChua() const {
     return std::min(PhongLyThuyet::sucChua(), soMay_);
 }
 
+std::string PhongMay::moTaThietBi() const {
+    return " | so may: " + std::to_string(soMay_);
+}
+
 // Nhan moi lop cha nhan duoc, them lop can may tinh.
 bool PhongMay::phuHopVoi(const LopHocPhan& lop) const {
     return lop.thietBiCan() == ThietBi::MayTinh
@@ -61,6 +65,11 @@ std::string PhongMayChuyenDung::loai() const {
     return "Phong may chuyen dung " + chuyenMon_;
 }
 
+std::string PhongMayChuyenDung::moTaThietBi() const {
+    return PhongMay::moTaThietBi()
+         + " | ban quyen: " + std::to_string(soBanQuyen_);
+}
+
 std::string PhongMayChuyenDung::dongDuLieu() const {
     return PhongMay::dongDuLieu() + "|" + chuyenMon_ + "|"
          + std::to_string(soBanQuyen_);
@@ -81,7 +90,13 @@ bool PhongThiNghiem::phuHopVoi(const LopHocPhan& lop) const {
     return lop.thietBiCan() == ThietBi::ThiNghiem;
 }
 
+std::string PhongThiNghiem::moTaThietBi() const {
+    return " | so ban: " + std::to_string(soBan_);
+}
+
 std::string PhongThiNghiem::dongDuLieu() const {
     return PhongHoc::dongDuLieu() + "|" + std::to_string(soBan_) + "|"
          + std::to_string(nguoiMoiBan_);
 }
+
+
