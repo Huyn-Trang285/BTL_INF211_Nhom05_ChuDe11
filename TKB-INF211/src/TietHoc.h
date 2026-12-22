@@ -17,11 +17,6 @@ public:
     bool operator<(const TietHoc& khac) const;
     std::string moTa() const;
 
-    // Khoang trung giua hai buoi hoc (tiet bat dau + so tiet, so tiet >= 1).
-    // Tra ve chuoi rong neu khong trung.
-    static std::string moTaTrung(const TietHoc& a, int soTietA,
-                                 const TietHoc& b, int soTietB);
-
 private:
     int thu_;
     int tiet_;
