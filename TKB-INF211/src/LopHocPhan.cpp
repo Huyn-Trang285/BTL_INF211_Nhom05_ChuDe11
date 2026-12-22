@@ -15,12 +15,20 @@ LopHocPhan::LopHocPhan(const std::string& ma, const std::string& tenMon,
 std::vector<std::string> LopHocPhan::kiemTraXep(const PhongHoc& phong,
         const TietHoc& batDau, const QuanLyLich& ql) const {
     std::vector<std::string> loi;
+    kiemTraSiSo(loi);                                // quy dinh chung
     if (!kiemTraKhungGio(batDau, loi)) return loi;   // buoc 1
     kiemTraPhong(phong, loi);                        // buoc 2
     kiemTraSucChua(phong, loi);                      // buoc 3
     kiemTraTrungLich(phong, batDau, ql, loi);        // buoc 4
     kiemTraRieng(loi);                               // buoc 5 (hook)
     return loi;
+}
+
+void LopHocPhan::kiemTraSiSo(std::vector<std::string>& loi) const {
+    if (siSo_ > SI_SO_TOI_DA)
+        loi.push_back("QUY DINH: lop " + ma_ + " co " + std::to_string(siSo_)
+                      + " SV, lop hoc phan phai duoi "
+                      + std::to_string(SI_SO_TOI_DA + 1) + " SV");
 }
 
 bool LopHocPhan::kiemTraKhungGio(const TietHoc& batDau,
